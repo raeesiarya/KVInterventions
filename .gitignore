@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+uv.lock
+
+# Data, model outputs and run artifacts are kept out of git
+data/
+results/
+results_old/
+outputs/
+runs/
+wandb/
+*.pt
+*.safetensors
+*.npz
+*.parquet
+
+# Logs and coverage
+logs/
+.coverage
+coverage.xml
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/settings.json
+.ipynb_checkpoints/
+
+# Paper
+Characterizing-KV-Cache-Retention-in-Agentic-Large-Language-Model-Serving

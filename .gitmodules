@@ -1,0 +1,8 @@
+[submodule "third_party/AKV"]
+	path = third_party/AKV
+	url = https://github.com/thu-nics/AKV.git
+	shallow = true
+[submodule "third_party/BrowseComp-Plus"]
+	path = third_party/BrowseComp-Plus
+	url = https://github.com/texttron/BrowseComp-Plus.git
+	shallow = true
