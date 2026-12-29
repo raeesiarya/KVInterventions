@@ -1,7 +1,28 @@
-# KVInterventions
+<h1 align="center">Same Text, Different Cache: Characterizing KV Cache Interventions in LLM Agents</h1>
 
-[![Tests](https://github.com/raeesiarya/KVInterventions/actions/workflows/tests.yml/badge.svg)](https://github.com/raeesiarya/KVInterventions/actions/workflows/tests.yml)
-[![Coverage](https://raw.githubusercontent.com/raeesiarya/KVInterventions/badges/coverage.svg)](https://github.com/raeesiarya/KVInterventions/actions/workflows/tests.yml)
+<p align="center">
+  <b>Code for replaying single LLM calls of an agent with different KV cache contents, and measuring how its next action changes.</b>
+</p>
+
+<p align="center">
+  Arya Raeesi, Isak Olav Sjøberg, Einar Nævdal<br>
+  <a href="mailto:aryar@stud.ntnu.no">aryar@stud.ntnu.no</a>,
+  <a href="mailto:isakos@stud.ntnu.no">isakos@stud.ntnu.no</a>,
+  <a href="mailto:einar.naevdal@gmail.com">einar.naevdal@gmail.com</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/raeesiarya/KVInterventions/actions/workflows/tests.yml"><img src="https://github.com/raeesiarya/KVInterventions/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/raeesiarya/KVInterventions/actions/workflows/tests.yml"><img src="https://raw.githubusercontent.com/raeesiarya/KVInterventions/badges/coverage.svg" alt="Coverage"></a>
+</p>
+
+<p align="center">
+  <img src="docs/problem.svg" width="700" alt="Four rows of messages with their KV cache. (a) The agent reads a file, and the cache of its last message is computed with the file in view. (b) The file is removed from the cache and the rest is kept. (c) The file is taken out of the text and the cache is recomputed. (d) The agent's messages are taken out as well. Is the next action of the agent the same?">
+</p>
+
+<p align="center">
+  <em>In (b) and (c), the agent sees the same messages. Only the cache of its last message differs, which is light green if it was computed with the file in view, and purple if not. Row (d) also removes its messages.</em>
+</p>
 
 Which part of its context does the next action of an LLM agent depend on?
 
@@ -14,7 +35,7 @@ The context of an agent grows with every tool response. To save GPU memory, serv
 | `Retain` | the same tokens, with the cache that was computed while the old responses were visible |
 | `Full` | everything |
 
-**Status:** tested without a GPU only, with stand-ins for the servers. There are no results yet.
+**Results:** The paper measures gpt-oss-20b, Qwen3-30B-A3B-Thinking-2507 and Tongyi-DeepResearch-30B-A3B on SWE-bench Verified and BrowseComp-Plus. Dropping the old tool responses from the cache removes up to 81.4 % of the context, and changes the next action at least 83.7 % less than `No-History` does. After the cache is evicted, recomputing it without them gives the first token up to 12.7 times sooner than recomputing it from the full context.
 
 ## Requirements
 
